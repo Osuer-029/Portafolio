@@ -1,0 +1,392 @@
+/* VARIABLES DE DISEÑO (Para fácil personalización) */
+:root {
+    --primary-color: #00bcd4; /* Azul Turquesa brillante para acentos */
+    --secondary-color: #ff9800; /* Naranja para detalles */
+    --bg-dark: #121212; /* Fondo principal oscuro */
+    --bg-light: #1e1e1e; /* Fondo secundario oscuro */
+    --text-light: #f5f5f5; /* Color de texto principal */
+    --text-muted: #aaaaaa; /* Color de texto secundario */
+    --card-bg: #212121; /* Fondo de las tarjetas */
+    --shadow-dark: 0 4px 20px rgba(0, 0, 0, 0.5);
+    --font-heading: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* RESET Y ESTILOS BASE */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    line-height: 1.6;
+    background-color: var(--bg-dark);
+    color: var(--text-light);
+    scroll-behavior: smooth; /* Desplazamiento suave para la navegación */
+}
+
+a {
+    text-decoration: none;
+    color: var(--primary-color);
+    transition: color 0.3s ease;
+}
+
+a:hover {
+    color: var(--secondary-color);
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.section {
+    padding: 80px 0;
+    text-align: center;
+}
+
+.section-title {
+    font-size: 2.5em;
+    margin-bottom: 20px;
+    color: var(--primary-color);
+    font-family: var(--font-heading);
+}
+
+.subtitle {
+    font-size: 1.1em;
+    color: var(--text-muted);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+}
+
+.description {
+    font-size: 1.2em;
+    margin-bottom: 30px;
+    color: var(--text-muted);
+}
+
+/* BOTONES */
+.btn {
+    display: inline-block;
+    padding: 12px 25px;
+    border-radius: 5px;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    transition: all 0.3s ease;
+    border: 2px solid transparent;
+}
+
+.btn-primary {
+    background-color: var(--primary-color);
+    color: var(--bg-dark);
+}
+
+.btn-primary:hover {
+    background-color: transparent;
+    border-color: var(--primary-color);
+    color: var(--primary-color);
+    box-shadow: 0 0 15px rgba(0, 188, 212, 0.6);
+}
+
+.btn-secondary {
+    background-color: transparent;
+    border-color: var(--secondary-color);
+    color: var(--secondary-color);
+    padding: 8px 15px;
+}
+
+.btn-secondary:hover {
+    background-color: var(--secondary-color);
+    color: var(--bg-dark);
+}
+
+/* HEADER Y NAV */
+.header {
+    background-color: rgba(18, 18, 18, 0.95);
+    box-shadow: var(--shadow-dark);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.header .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 20px;
+}
+
+.logo {
+    font-size: 1.8em;
+    font-weight: bold;
+    color: var(--text-light);
+}
+
+.nav-menu ul {
+    list-style: none;
+    display: flex;
+}
+
+.nav-menu ul li a {
+    margin-left: 25px;
+    color: var(--text-muted);
+    font-weight: 500;
+}
+
+.nav-menu ul li a:hover {
+    color: var(--primary-color);
+}
+
+/* SECCIÓN HERO */
+.hero {
+    background: linear-gradient(rgba(18, 18, 18, 0.8), rgba(18, 18, 18, 0.8)), url('https://picsum.photos/1600/900'); /* Reemplazar por imagen tuya */
+    background-size: cover;
+    background-position: center;
+    height: 90vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.hero-content h1 {
+    font-size: 3.5em;
+    margin-bottom: 20px;
+    line-height: 1.2;
+    color: var(--text-light);
+}
+
+/* SECCIÓN ACERCA DE MÍ */
+.about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    text-align: left;
+}
+
+.bg-dark {
+    background-color: var(--bg-light);
+}
+
+.about-info p {
+    margin-bottom: 15px;
+    color: var(--text-muted);
+}
+
+.personal-details {
+    margin-top: 20px;
+    padding-top: 10px;
+    border-top: 1px dashed var(--card-bg);
+}
+
+/* Barras de Habilidades (Skills) */
+.skills-section h3 {
+    color: var(--primary-color);
+    margin-bottom: 20px;
+}
+
+.skill-item {
+    margin-bottom: 15px;
+}
+
+.skill-item span {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+    color: var(--text-light);
+}
+
+.skill-bar {
+    background-color: var(--card-bg);
+    border-radius: 5px;
+    height: 10px;
+    overflow: hidden;
+}
+
+.skill-level {
+    background-color: var(--primary-color);
+    height: 100%;
+    /* La animación se define en @keyframes below y se aplica con JS */
+    transition: width 1s ease-out;
+}
+
+/* SECCIÓN PROYECTOS */
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    margin-top: 40px;
+}
+
+.project-card {
+    background-color: var(--card-bg);
+    padding: 30px;
+    border-radius: 10px;
+    text-align: left;
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+    border-bottom: 3px solid var(--primary-color);
+}
+
+.project-card:hover {
+    transform: translateY(-10px);
+    box-shadow: var(--shadow-dark);
+}
+
+.project-tag {
+    display: inline-block;
+    padding: 5px 10px;
+    margin-bottom: 10px;
+    border-radius: 3px;
+    font-size: 0.8em;
+    font-weight: bold;
+}
+
+.tag-system {
+    background-color: var(--primary-color);
+    color: var(--bg-dark);
+}
+
+.tag-web {
+    background-color: var(--secondary-color);
+    color: var(--bg-dark);
+}
+
+.project-card h3 {
+    color: var(--text-light);
+    margin-top: 10px;
+    margin-bottom: 10px;
+}
+
+.project-card p {
+    color: var(--text-muted);
+    margin-bottom: 20px;
+}
+
+.hint {
+    margin-top: 30px;
+    color: var(--secondary-color);
+    font-size: 0.9em;
+}
+
+/* SECCIÓN CONTACTO */
+.bg-light {
+    background-color: var(--bg-dark); /* Usamos dark de nuevo para consistencia */
+}
+
+.contact-form {
+    max-width: 600px;
+    margin: 40px auto;
+    text-align: left;
+    padding: 30px;
+    background-color: var(--card-bg);
+    border-radius: 10px;
+    box-shadow: var(--shadow-dark);
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+    color: var(--text-light);
+}
+
+.contact-form input[type="text"],
+.contact-form input[type="email"],
+.contact-form textarea {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    background-color: #333;
+    color: var(--text-light);
+    border-radius: 5px;
+    transition: border-color 0.3s ease;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+    outline: none;
+    border: 1px solid var(--primary-color);
+}
+
+.btn-submit {
+    width: 100%;
+    margin-top: 10px;
+}
+
+/* PIE DE PÁGINA */
+.footer {
+    background-color: #000;
+    padding: 20px 0;
+    color: var(--text-muted);
+    font-size: 0.9em;
+}
+
+/* --------------------------------- */
+/* ANIMACIONES - El factor "WOW" */
+/* --------------------------------- */
+
+/* 1. Animación de Entrada General (por defecto oculta) */
+.animate-in {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+
+/* Clase que se añade con JavaScript cuando el elemento es visible */
+.animated {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Retardos para efectos en cadena */
+.delay-2 { transition-delay: 0.2s; }
+.delay-3 { transition-delay: 0.3s; }
+.delay-4 { transition-delay: 0.4s; }
+.delay-5 { transition-delay: 0.5s; }
+.delay-6 { transition-delay: 0.6s; }
+.delay-7 { transition-delay: 0.7s; }
+
+
+/* 2. Animación específica de la barra de skills (activada por JS) */
+.skill-level.loaded {
+    /* La animación de width se realiza con la propiedad transition ya definida */
+}
+
+
+/* --------------------------------- */
+/* RESPONSIVIDAD (Móvil Primero) */
+/* --------------------------------- */
+
+@media (max-width: 900px) {
+    .about-grid {
+        grid-template-columns: 1fr; /* Una columna en móviles */
+        text-align: center;
+    }
+    
+    .about-info {
+        margin-bottom: 30px;
+    }
+
+    .hero-content h1 {
+        font-size: 2.5em;
+    }
+
+    .nav-menu ul {
+        display: none; /* Ocultar el menú en mobile por simplicidad. Se usaría un ícono hamburguesa en un diseño más complejo */
+    }
+
+    .header .container {
+        justify-content: center;
+    }
+
+    .projects-grid {
+        grid-template-columns: 1fr;
+    }
+}
